@@ -13,9 +13,6 @@ in the current manuscript:
   ordinary preference-accuracy evaluation; and
 - the paired statistical analyses and figure-generation code.
 
-Policy optimization (PPO, GRPO, Best-of-N, or online-policy trajectories),
-unreported model families, benchmark experiments, datasets, checkpoints, and
-result files are intentionally not included.
 
 ## Installation
 
