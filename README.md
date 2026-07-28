@@ -1,4 +1,4 @@
-# Beyond Chinchilla: Reward Models Need Weak Superposition to Distinguish Reward Heterogeneity
+# Reward Heterogeneity Matters: Feature Superposition as a Route to Context-Invalid Hacking
 
 This repository is the code-only artifact for the paper. It contains the two
 controlled experiments and the end-to-end reward-model (RM) experiments used
