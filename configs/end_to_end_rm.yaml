@@ -1,0 +1,66 @@
+project:
+  output_root: outputs/end_to_end_rm
+  cache_dir: .cache
+
+geometry_models:
+  - family: opt
+    scale: 350M
+    model_id: facebook/opt-350m
+  - family: opt
+    scale: 1.3B
+    model_id: facebook/opt-1.3b
+  - family: pythia
+    scale: 410M
+    model_id: EleutherAI/pythia-410m-deduped
+  - family: pythia
+    scale: 1.4B
+    model_id: EleutherAI/pythia-1.4b-deduped
+  - family: smollm2
+    scale: 360M
+    model_id: HuggingFaceTB/SmolLM2-360M-Instruct
+  - family: smollm2
+    scale: 1.7B
+    model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct
+
+width_models:
+  - family: opt
+    scale: 350M
+    model_id: facebook/opt-350m
+  - family: pythia
+    scale: 410M
+    model_id: EleutherAI/pythia-410m-deduped
+  - family: smollm2
+    scale: 360M
+    model_id: HuggingFaceTB/SmolLM2-360M-Instruct
+
+experiment:
+  seeds: [1, 2, 3]
+  geometry_width: 8
+  width_grid: [4, 6, 8, 12, 16]
+  train_pairs: 4096
+  eval_pairs: 512
+  max_length: 512
+  batch_size: 2
+  grad_accum_steps: 8
+  optimizer_steps: 256
+  backbone_learning_rate: 1.0e-5
+  head_learning_rate: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 16
+  max_grad_norm: 1.0
+  geometry_every: 4
+  geometry_batch_size: 5
+  geometry_weight: 0.25
+  distill_weight: 1.0
+  calibration_distill_weight: 1.0
+  weak_target_s: 3.0
+  weak_middle_fraction: 0.25
+  middle_strong_fraction: 0.75
+  strong_target_s: 10.0
+  weak_target_cross: 0.02
+  strong_target_cross: 0.40
+  cross_target_scale: 0.20
+  eval_batch_size: 8
+  log_every: 16
+  save_models: true
+
